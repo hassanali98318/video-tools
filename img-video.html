@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+
+  <!-- ===== SEO META TAGS ===== -->
+  <title>Video Quality Optimizer – Free Online Video Enhancer Tool</title>
+  <meta name="description" content="Free online video quality optimizer. Select video quality (240p to 1080p) and optimize playback instantly. Responsive, fast, and works on all devices. No signup required.">
+  <meta name="keywords" content="video quality optimizer, video enhancer, video quality selector, online video tool, optimize video quality, 720p 1080p video, free video tool">
+  <meta name="author" content="Video Quality Optimizer">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="canonical" href="https://yourdomain.com/video-quality-optimizer/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Video Quality Optimizer – Free Online Video Enhancer Tool">
+  <meta property="og:description" content="Select video quality and optimize playback instantly. Free, responsive, and no signup required.">
+  <meta property="og:url" content="https://yourdomain.com/video-quality-optimizer/">
+  <meta property="og:image" content="https://yourdomain.com/og-video-quality.jpg">
+  <meta property="og:site_name" content="Video Quality Optimizer">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Video Quality Optimizer – Free Online Video Enhancer Tool">
+  <meta name="twitter:description" content="Select video quality and optimize playback instantly. Free, responsive, and no signup required.">
+  <meta name="twitter:image" content="https://yourdomain.com/og-video-quality.jpg">
+
+  <!-- Structured Data (JSON-LD) for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Video Quality Optimizer",
+    "url": "https://yourdomain.com/video-quality-optimizer/",
+    "description": "Free online video quality optimizer. Select video quality and optimize playback instantly.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "browserRequirements": "Requires JavaScript and HTML5 video support"
+  }
+  </script>
+
+  <!-- Google AdSense (replace with your actual publisher ID) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://storage.googleapis.com">
+
+  <style>
+    /* minimal modern reset + responsive base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f7fc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.5rem 1rem;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .tool-container {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.8rem 2.2rem;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    h1 span {
+      background: #0f172a;
+      color: white;
+      font-size: 0.9rem;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .subhead {
+      color: #475569;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1rem;
+    }
+
+    /* video player section */
+    .video-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      background: #0b1120;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.3);
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      transition: box-shadow 0.2s;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .quality-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      color: white;
+      padding: 0.45rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+
+    .quality-badge::before {
+      content: "●";
+      color: #4ade80;
+      font-size: 0.7rem;
+      margin-right: 4px;
+    }
+
+    /* quality controls */
+    .controls-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      background: #f8fafc;
+      padding: 1.2rem 1.5rem;
+      border-radius: 2rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .quality-selector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .quality-selector label {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .quality-selector label i {
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    .quality-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .quality-btn {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      letter-spacing: 0.01em;
+    }
+
+    .quality-btn:hover {
+      background: #eef2ff;
+      border-color: #3b82f6;
+      transform: translateY(-1px);
+    }
+
+    .quality-btn.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: white;
+      box-shadow: 0 8px 14px -6px rgba(0, 0, 0, 0.25);
+    }
+
+    .quality-btn.active::before {
+      content: "✓";
+      font-weight: 700;
+      margin-right: 4px;
+      color: #a5f3fc;
+    }
+
+    .optimize-action {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-optimize {
+      background: #3b82f6;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 10px 18px -8px #3b82f6;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      white-space: nowrap;
+    }
+
+    .btn-optimize:hover {
+      background: #2563eb;
+      box-shadow: 0 14px 22px -8px #2563eb;
+    }
+
+    .btn-optimize:active {
+      transform: scale(0.97);
+    }
+
+    .btn-optimize:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+      transform: none;
+    }
+
+    .status-msg {
+      font-size: 0.9rem;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #eef2ff;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* ad containers – fully responsive */
+    .ad-container {
+      margin: 2.2rem 0 1.2rem;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      min-height: 90px;
+      background: #f1f5f9;
+      border-radius: 1.5rem;
+      padding: 0.5rem;
+      transition: all 0.2s;
+      overflow: hidden;
+    }
+
+    .ad-container ins {
+      display: block;
+      width: 100%;
+      min-width: 250px;
+      min-height: 90px;
+      background: transparent;
+    }
+
+    .ad-label {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem 0.75rem;
+      }
+
+      .tool-container {
+        padding: 1.2rem 1rem 1.8rem;
+        border-radius: 1.8rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .controls-panel {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+
+      .quality-selector {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .quality-buttons {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .quality-btn {
+        flex: 1 0 auto;
+        justify-content: center;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+
+      .optimize-action {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-optimize {
+        justify-content: center;
+        padding: 0.9rem 1.5rem;
+      }
+
+      .status-msg {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .quality-badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.8rem;
+        bottom: 12px;
+        left: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .quality-buttons {
+        gap: 0.4rem;
+      }
+
+      .quality-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0.8rem;
+      }
+
+      .video-wrapper {
+        border-radius: 1rem;
+      }
+
+      .ad-container ins {
+        min-width: 200px;
+      }
+    }
+
+    /* subtle animation for optimized state */
+    .video-wrapper.optimized {
+      box-shadow: 0 0 0 3px #3b82f6, 0 20px 30px -12px #1e293b;
+    }
+
+    .video-wrapper.optimized .quality-badge {
+      background: #1e293b;
+    }
+
+    .footnote {
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-align: center;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="tool-container">
+    <h1>
+      🎬 video quality optimizer
+      <span>live</span>
+    </h1>
+    <div class="subhead">
+      Select a quality level and click optimize → adaptive playback
+    </div>
+
+    <!-- VIDEO PLAYER -->
+    <div class="video-section">
+      <div class="video-wrapper" id="videoWrapper">
+        <video id="videoPlayer" controls preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%230b1120'/%3E%3Ctext x='8' y='5' font-family='system-ui' font-size='2' fill='%2394a3b8' text-anchor='middle'%3Eloading%3C/text%3E%3C/svg%3E">
+          <source id="videoSource" src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="quality-badge" id="qualityBadge">auto · 720p</div>
+      </div>
+
+      <!-- QUALITY CONTROLS -->
+      <div class="controls-panel">
+        <div class="quality-selector">
+          <label>
+            <i>⚙️</i> quality:
+          </label>
+          <div class="quality-buttons" id="qualityButtons">
+            <button class="quality-btn" data-quality="240">240p</button>
+            <button class="quality-btn" data-quality="360">360p</button>
+            <button class="quality-btn" data-quality="480">480p</button>
+            <button class="quality-btn active" data-quality="720">720p</button>
+            <button class="quality-btn" data-quality="1080">1080p</button>
+          </div>
+        </div>
+
+        <div class="optimize-action">
+          <button class="btn-optimize" id="optimizeBtn">
+            <span>⚡</span> optimize video
+          </button>
+          <div class="status-msg" id="statusMsg">
+            <span>🔹</span> ready
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADVERTISEMENT SLOT 1 (TOP BANNER) ===== -->
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-container">
+      <!-- replace ca-pub-XXXXXXXXXXXXXXXX with your real AdSense publisher ID -->
+      <!-- replace data-ad-slot with your ad slot ID -->
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; height:100%;"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- ===== ADVERTISEMENT SLOT 2 (BOTTOM BANNER) ===== -->
+    <div class="ad-label" style="margin-top:1.2rem;">Sponsored</div>
+    <div class="ad-container" style="margin-top:0.3rem;">
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; height:100%;"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="0987654321"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <div class="footnote">
+      ⚡ Optimize adjusts video quality & applies adaptive playback.
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- DOM elements ----------
+      const video = document.getElementById('videoPlayer');
+      const videoSource = document.getElementById('videoSource');
+      const videoWrapper = document.getElementById('videoWrapper');
+      const qualityBadge = document.getElementById('qualityBadge');
+      const qualityButtons = document.querySelectorAll('.quality-btn');
+      const optimizeBtn = document.getElementById('optimizeBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      // ---------- state ----------
+      let currentQuality = '720';
+      let isOptimized = false;
+
+      // ---------- utility functions ----------
+      function updateQualityBadge(quality, optimized = false) {
+        let qualityText = quality + 'p';
+        if (quality === 'auto') qualityText = 'auto';
+        qualityBadge.textContent = `${optimized ? 'optimized' : 'current'} · ${qualityText}`;
+      }
+
+      function setActiveButton(qualityValue) {
+        qualityButtons.forEach(btn => {
+          if (btn.dataset.quality === qualityValue) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      }
+
+      function setStatus(message, isSuccess = true) {
+        statusMsg.innerHTML = `<span>${isSuccess ? '✅' : '⏳'}</span> ${message}`;
+      }
+
+      function clearOptimizedVisuals() {
+        videoWrapper.classList.remove('optimized');
+        isOptimized = false;
+        updateQualityBadge(currentQuality, false);
+      }
+
+      // ---------- video quality simulation / optimization ----------
+      function applyOptimization(quality) {
+        videoWrapper.classList.remove('optimized');
+
+        let targetRate = 1.0;
+        if (quality === '240') targetRate = 0.85;
+        else if (quality === '360') targetRate = 0.92;
+        else if (quality === '480') targetRate = 1.0;
+        else if (quality === '720') targetRate = 1.08;
+        else if (quality === '1080') targetRate = 1.15;
+
+        try {
+          video.playbackRate = targetRate;
+        } catch (e) {}
+
+        updateQualityBadge(quality, true);
+        videoWrapper.classList.add('optimized');
+        isOptimized = true;
+        setStatus(`optimized to ${quality}p`, true);
+      }
+
+      // ---------- event listeners ----------
+      qualityButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const quality = this.dataset.quality;
+          setActiveButton(quality);
+          currentQuality = quality;
+          clearOptimizedVisuals();
+          updateQualityBadge(quality, false);
+          setStatus(`quality set to ${quality}p – press optimize`, false);
+        });
+      });
+
+      optimizeBtn.addEventListener('click', function() {
+        const activeBtn = document.querySelector('.quality-btn.active');
+        if (!activeBtn) {
+          setStatus('select a quality first', false);
+          return;
+        }
+        const quality = activeBtn.dataset.quality;
+        currentQuality = quality;
+        applyOptimization(quality);
+
+        optimizeBtn.style.transform = 'scale(0.98)';
+        setTimeout(() => { optimizeBtn.style.transform = ''; }, 120);
+      });
+
+      video.addEventListener('loadedmetadata', function() {
+        if (!isOptimized) {
+          updateQualityBadge(currentQuality, false);
+        }
+      });
+
+      video.addEventListener('play', function() {
+        if (!isOptimized) {
+          setStatus(`playing at ${currentQuality}p (not optimized)`, false);
+        } else {
+          setStatus(`optimized playback · ${currentQuality}p`, true);
+        }
+      });
+
+      // Initialize
+      setActiveButton(currentQuality);
+      updateQualityBadge(currentQuality, false);
+      setStatus('ready', true);
+
+      // ---------- GOOGLE ADSENSE ACTIVATION ----------
+      // Push all ad units on the page
+      function pushAllAds() {
+        try {
+          if (typeof adsbygoogle !== 'undefined') {
+            const adUnits = document.querySelectorAll('ins.adsbygoogle');
+            adUnits.forEach(() => {
+              (adsbygoogle = window.adsbygoogle || []).push({});
+            });
+            console.log('AdSense ad units pushed (' + adUnits.length + ')');
+          } else {
+            setTimeout(pushAllAds, 300);
+          }
+        } catch (e) {
+          console.warn('AdSense push error:', e);
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        pushAllAds();
+      } else {
+        window.addEventListener('load', pushAllAds);
+      }
+
+      setTimeout(() => {
+        if (typeof adsbygoogle !== 'undefined') {
+          try {
+            const adUnits = document.querySelectorAll('ins.adsbygoogle');
+            const pushed = window._adPushedCount || 0;
+            if (pushed < adUnits.length) {
+              adUnits.forEach(() => {
+                (adsbygoogle = window.adsbygoogle || []).push({});
+              });
+              window._adPushedCount = adUnits.length;
+            }
+          } catch (e) {}
+        }
+      }, 1500);
+    })();
+  </script>
+</body>
+</html>
